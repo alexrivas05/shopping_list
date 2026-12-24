@@ -77,6 +77,11 @@ class _GroceryListState extends State<GroceryList> {
   }
 
   void _removeItem(GroceryItem item) {
+    final url = Uri.https(
+      'grocery-list-fa26-5e884-default-rtdb.firebaseio.com',
+      'shopping-list/${item.id}.json',
+    );
+    var response = http.delete(url);
     setState(() {
       _groceryItems.remove(item);
     });
