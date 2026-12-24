@@ -16,15 +16,26 @@ class GroceryList extends StatefulWidget {
 class _GroceryListState extends State<GroceryList> {
   final _groceryItems = [];
 
-  void _addItem() async {
-    final newItem = await Navigator.of(
-      context,
-    ).push<GroceryItem>(MaterialPageRoute(builder: (ctx) => const NewItem()));
+  @override
+  void initState() {
+    super.initState();
+    _loadItems();
+  }
+
+  void _loadItems() async {
     final url = Uri.https(
       'grocery-list-fa26-5e884-default-rtdb.firebaseio.com',
       'shopping-list.json',
     );
-    final response = http.get(url);
+    final response = await http.get(url);
+    print(response);
+  }
+
+  void _addItem() async {
+    final newItem = await Navigator.of(
+      context,
+    ).push<GroceryItem>(MaterialPageRoute(builder: (ctx) => const NewItem()));
+    _loadItems();
   }
 
   void _removeItem(GroceryItem item) {
