@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:shopping_list/data/dummy_items.dart';
 import 'package:shopping_list/models/grocery_item.dart';
 import 'package:shopping_list/widgets/new_item.dart';
@@ -14,17 +15,16 @@ class GroceryList extends StatefulWidget {
 
 class _GroceryListState extends State<GroceryList> {
   final _groceryItems = [];
+
   void _addItem() async {
     final newItem = await Navigator.of(
       context,
     ).push<GroceryItem>(MaterialPageRoute(builder: (ctx) => const NewItem()));
-    if (newItem == null) {
-      return;
-    } else {
-      setState(() {
-        _groceryItems.add(newItem);
-      });
-    }
+    final url = Uri.https(
+      'grocery-list-fa26-5e884-default-rtdb.firebaseio.com',
+      'shopping-list.json',
+    );
+    final response = http.get(url);
   }
 
   void _removeItem(GroceryItem item) {
